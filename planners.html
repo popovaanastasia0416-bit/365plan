@@ -487,7 +487,7 @@ footer.mini .mf-about{display:none}
 
     <article class="card" data-cat="finances">
       <span class="badge free-badge">FREE</span>
-      <div class="img" id="free-box"><img id="free-img" src="img/free1.jpg" alt="Free 2027 Savings Kit"><div class="dots free-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
+      <div class="img" id="free-box"><img id="free-img" src="img/free1.jpg?v=2" alt="Free 2027 Savings Kit"><div class="dots free-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
       <div class="body">
         <h3>Free 2027 Savings Kit</h3>
         <div class="descr">
@@ -678,7 +678,7 @@ PAGES.forEach(function (p) { ["bw", "lime", "cherry"].forEach(function (t) { var
 /* free kit: flip through its four pages on hover */
 (function () {
   var box = document.getElementById("free-box"), img = document.getElementById("free-img"), i = 0, t = null;
-  function show(k) { i = k; img.src = "img/free" + (k + 1) + ".jpg"; box.querySelectorAll(".dots i").forEach(function (d, n) { d.classList.toggle("on", n === k); }); }
+  function show(k) { i = k; img.src = "img/free" + (k + 1) + ".jpg?v=2"; box.querySelectorAll(".dots i").forEach(function (d, n) { d.classList.toggle("on", n === k); }); }
   box.addEventListener("mouseenter", function () { show(1); t = setInterval(function () { show((i + 1) % 4); }, 1400); });
   box.addEventListener("mouseleave", function () { clearInterval(t); show(0); });
   box.addEventListener("click", function () { clearInterval(t); show((i + 1) % 4); });
