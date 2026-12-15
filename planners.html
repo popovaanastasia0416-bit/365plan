@@ -437,7 +437,7 @@ footer.mini .mf-about{display:none}
 <!--goal-card-->
     <article class="card" data-cat="goals">
       <span class="badge">NEW</span>
-      <div class="img" id="goal-box"><img id="goal-img" src="img/goal1.jpg" alt="The 2027 Goal System, printable planner cover"><div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="img" id="goal-box"><img id="goal-img" src="img/goal1.jpg?v=3" alt="The 2027 Goal System, printable planner cover"><div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
       <div class="body">
         <h3>"The 2027 Goal System" planner</h3>
         <div class="descr">
@@ -458,7 +458,7 @@ footer.mini .mf-about{display:none}
 <!--/goal-card-->
     <article class="card" data-cat="finances">
       <span class="badge">HIT</span>
-      <div class="img" id="cover-box"><img id="cover-img" src="img/g1-cherry.jpg" alt="The Debt Payoff Planner cover, Fuchsia & Alabaster"><div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="img" id="cover-box"><img id="cover-img" src="img/g1-cherry.jpg?v=3" alt="The Debt Payoff Planner cover, Fuchsia & Alabaster"><div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
       <div class="body">
         <div class="colors" role="radiogroup" aria-label="Color">
             <p class="colors-label">Color: <b id="color-name">Fuchsia &amp; Alabaster</b></p>
@@ -487,7 +487,7 @@ footer.mini .mf-about{display:none}
 
     <article class="card" data-cat="finances">
       <span class="badge free-badge">FREE</span>
-      <div class="img" id="free-box"><img id="free-img" src="img/free1.jpg?v=2" alt="Free 2027 Savings Kit"><div class="dots free-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
+      <div class="img" id="free-box"><img id="free-img" src="img/free1.jpg?v=3" alt="Free 2027 Savings Kit"><div class="dots free-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
       <div class="body">
         <h3>Free 2027 Savings Kit</h3>
         <div class="descr">
@@ -537,7 +537,7 @@ footer.mini .mf-about{display:none}
   <div class="pm">
     <div class="pm-gal">
       <div class="pm-main" id="pm-main">
-        <img id="pm-img" src="img/g1-cherry.jpg" alt="The Debt Payoff Planner, printable PDF cover">
+        <img id="pm-img" src="img/g1-cherry.jpg?v=3" alt="The Debt Payoff Planner, printable PDF cover">
         <div class="lens" id="pm-lens" aria-hidden="true"></div>
       </div>
       <div class="pm-thumbs" id="pm-thumbs"></div>
@@ -571,7 +571,7 @@ footer.mini .mf-about{display:none}
 <dialog id="goal-look" class="look" aria-label="The 2027 Goal System">
   <button class="x" aria-label="Close">×</button>
   <div class="pm">
-    <div class="pm-gal"><div class="pm-main goal-main"><img id="goal-big" src="img/goal1.jpg" alt="The 2027 Goal System, printable PDF planner"></div><div class="pm-thumbs" id="goal-thumbs"></div></div>
+    <div class="pm-gal"><div class="pm-main goal-main"><img id="goal-big" src="img/goal1.jpg?v=3" alt="The 2027 Goal System, printable PDF planner"></div><div class="pm-thumbs" id="goal-thumbs"></div></div>
     <div class="pm-info">
       <span class="badge-inline">NEW</span>
       <h2>"The 2027 Goal System" planner</h2>
@@ -612,12 +612,12 @@ var dlg = document.getElementById("look");
 var PM_PAGES = ["g1", "g2", "g3", "g4", "g5", "g6"], pmIdx = 0;
 function pmRender() {
   var t = currentTheme;
-  document.getElementById("pm-img").src = "img/" + PM_PAGES[pmIdx] + "-" + t + ".jpg";
+  document.getElementById("pm-img").src = "img/" + PM_PAGES[pmIdx] + "-" + t + ".jpg?v=3";
   var th = document.getElementById("pm-thumbs"); th.innerHTML = "";
   PM_PAGES.forEach(function (p, k) {
     var b = document.createElement("button"); b.type = "button"; b.className = k === pmIdx ? "on" : "";
     b.setAttribute("aria-label", "Image " + (k + 1));
-    b.innerHTML = '<img src="img/' + p + '-' + t + '.jpg" alt="">';
+    b.innerHTML = '<img src="img/' + p + '-' + t + '.jpg?v=3" alt="">';
     b.addEventListener("click", function () { pmIdx = k; pmRender(); });
     th.appendChild(b);
   });
@@ -655,7 +655,7 @@ document.querySelectorAll(".sw").forEach(function (b) {
     b.classList.add("on"); b.setAttribute("aria-checked", "true");
     currentTheme = b.dataset.theme;
     var img = document.getElementById("cover-img");
-    img.src = "img/" + (typeof PAGES !== "undefined" ? PAGES[pageIdx] : "g1") + "-" + currentTheme + ".jpg";
+    img.src = "img/" + (typeof PAGES !== "undefined" ? PAGES[pageIdx] : "g1") + "-" + currentTheme + ".jpg?v=3";
     img.alt = "The Debt Payoff Planner cover, " + b.dataset.name;
     document.getElementById("color-name").textContent = b.dataset.name;
     var u = BUY_URLS[currentTheme] || BUY_URL;
@@ -667,18 +667,18 @@ document.querySelectorAll(".sw").forEach(function (b) {
 var PAGES = ["g1", "g2", "g3", "g4", "g5", "g6"], pageIdx = 0, flip = null;
 function showPage(i) {
   pageIdx = i;
-  document.getElementById("cover-img").src = "img/" + PAGES[i] + "-" + currentTheme + ".jpg";
+  document.getElementById("cover-img").src = "img/" + PAGES[i] + "-" + currentTheme + ".jpg?v=3";
   document.querySelectorAll("#cover-box .dots i").forEach(function (d, k) { d.classList.toggle("on", k === i); });
 }
 var box = document.getElementById("cover-box");
 box.addEventListener("mouseenter", function () { showPage(1); flip = setInterval(function () { showPage((pageIdx + 1) % PAGES.length); }, 1400); });
 box.addEventListener("mouseleave", function () { clearInterval(flip); showPage(0); });
-PAGES.forEach(function (p) { ["bw", "lime", "cherry"].forEach(function (t) { var im = new Image(); im.src = "img/" + p + "-" + t + ".jpg"; }); });
+PAGES.forEach(function (p) { ["bw", "lime", "cherry"].forEach(function (t) { var im = new Image(); im.src = "img/" + p + "-" + t + ".jpg?v=3"; }); });
 
 /* free kit: flip through its four pages on hover */
 (function () {
   var box = document.getElementById("free-box"), img = document.getElementById("free-img"), i = 0, t = null;
-  function show(k) { i = k; img.src = "img/free" + (k + 1) + ".jpg?v=2"; box.querySelectorAll(".dots i").forEach(function (d, n) { d.classList.toggle("on", n === k); }); }
+  function show(k) { i = k; img.src = "img/free" + (k + 1) + ".jpg?v=3"; box.querySelectorAll(".dots i").forEach(function (d, n) { d.classList.toggle("on", n === k); }); }
   box.addEventListener("mouseenter", function () { show(1); t = setInterval(function () { show((i + 1) % 4); }, 1400); });
   box.addEventListener("mouseleave", function () { clearInterval(t); show(0); });
   box.addEventListener("click", function () { clearInterval(t); show((i + 1) % 4); });
@@ -699,7 +699,7 @@ document.getElementById("y").textContent = new Date().getFullYear();
 /* 2027 Goal System: flip on hover, open the window on click */
 (function () {
   var box = document.getElementById("goal-box"), img = document.getElementById("goal-img"), d = document.getElementById("goal-look"), big = document.getElementById("goal-big"), th = document.getElementById("goal-thumbs"), i = 0, t = null;
-  function src(k) { return "img/goal" + (k + 1) + ".jpg"; }
+  function src(k) { return "img/goal" + (k + 1) + ".jpg?v=3"; }
   function show(k) { i = k; img.src = src(k); box.querySelectorAll(".dots i").forEach(function (x, n) { x.classList.toggle("on", n === k); }); }
   function pick(k) { big.src = src(k); th.querySelectorAll("button").forEach(function (x, n) { x.classList.toggle("on", n === k); }); }
   for (var n = 0; n < 6; n++) (function (k) { var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Image " + (k + 1)); b.innerHTML = '<img src="' + src(k) + '" alt="" loading="lazy">'; b.addEventListener("click", function () { pick(k); }); th.appendChild(b); })(n);
