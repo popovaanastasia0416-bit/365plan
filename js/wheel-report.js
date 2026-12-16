@@ -55,7 +55,7 @@
       offerOther: function (n) { return "A planner for " + n + " is on its way"; },
       offerOtherText: "Meanwhile, most people start with money: money stress touches every area of the wheel.",
       offerList: ["A debt list that shows what each debt costs you every month", "A monthly budget: planned vs actual, with optional spending highlighted", "Snowball or avalanche: pick a method and your payoff order on one page", "A $1,000 emergency fund: 112 boxes to cross off as you save", "12 monthly pages, each with a small money challenge"],
-      offerBtn: "Get the Debt Payoff Planner · $8", offerNote: "The PDF arrives right after payment · 23 pages · 3 colours to choose from", offerHref: "planners.html#planners",
+      offerBtn: "Get the Debt Payoff Planner · $8", offerNote: "The PDF arrives right after payment · 23 pages · 3 colours to choose from", offerHref: "planners.html#debt",
       giftKicker: "Free for you", giftTitle: "Your wheel, ready to print", giftText: "3 beautiful pages: your wheel, your plan for the month and a 30-day tracker.",
       download: "Download my wheel (PDF)", startOver: "Start over",
       disclaimer: "Based on the classic Wheel of Life coaching exercise and the GROW coaching model. General guidance, not professional advice.",
@@ -88,7 +88,7 @@
       offerOther: function (n) { return "Планер для сферы «" + n + "» уже в работе"; },
       offerOtherText: "А пока многие начинают с денег: финансовая тревога влияет на каждую сферу колеса.",
       offerList: ["Таблица долгов: сколько каждый долг стоит вам каждый месяц", "Бюджет на месяц: план и факт, необязательные траты выделены цветом", "Снежный ком или лавина: метод и порядок выплат на одной странице", "Подушка 50 000 руб.: 112 клеток, которые вы зачёркиваете, когда откладываете", "12 страниц на месяцы, в каждой — небольшое денежное задание"],
-      offerBtn: "Получить планер · 390 ₽", offerNote: "Файл придёт сразу после оплаты · 23 страницы · 3 цвета на выбор", offerHref: "planners.html#planners",
+      offerBtn: "Получить планер · 390 ₽", offerNote: "Файл придёт сразу после оплаты · 23 страницы · 3 цвета на выбор", offerHref: "planners.html#debt",
       giftKicker: "Подарок для вас", giftTitle: "Ваше колесо, готовое к печати", giftText: "3 красивые страницы: ваше колесо, план на месяц и трекер на 30 дней.",
       download: "Скачать моё колесо (PDF)", startOver: "Пройти заново",
       disclaimer: "По мотивам классического коучингового упражнения «Колесо баланса» и модели GROW. Общие рекомендации, не профессиональная консультация.",
@@ -180,8 +180,8 @@
     var h = '';
     /* 1. table */
     h += '<div class="rp-tbl rp-rv"><div class="rp-tbl-head"><div class="rp-gauge rp-gauge-s"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="11"/>';
-    h += '<circle class="rp-arc" cx="60" cy="60" r="52" fill="none" stroke="#FFC1DC" stroke-width="11" style="--len:' + (circ * pct).toFixed(1) + ';--circ:' + circ.toFixed(1) + '" stroke-dasharray="' + (circ * pct).toFixed(1) + ' ' + circ.toFixed(1) + '" transform="rotate(-90 60 60)"/>';
-    h += '<defs><linearGradient id="rpg" x1="0" x2="1"><stop offset="0" stop-color="#FF4F9E"/><stop offset=".5" stop-color="#FF7BB5"/><stop offset="1" stop-color="#FFB3D6"/></linearGradient></defs></svg>';
+    h += '<circle class="rp-arc" cx="60" cy="60" r="52" fill="none" stroke="#E8DFD2" stroke-width="11" style="--len:' + (circ * pct).toFixed(1) + ';--circ:' + circ.toFixed(1) + '" stroke-dasharray="' + (circ * pct).toFixed(1) + ' ' + circ.toFixed(1) + '" transform="rotate(-90 60 60)"/>';
+    h += '<defs><linearGradient id="rpg" x1="0" x2="1"><stop offset="0" stop-color="#B93117"/><stop offset=".5" stop-color="#B93117"/><stop offset="1" stop-color="#E3A08F"/></linearGradient></defs></svg>';
     h += '<div class="rp-gauge-n"><b class="rp-count" data-to="' + avg.toFixed(1) + '">' + num(avg) + '</b></div></div><div><p class="rp-k">' + esc(T.yourResult) + '</p><h2>' + em(U.tableTitle) + '</h2><p class="rp-small">' + esc(U.avg) + ': ' + num(avg) + ' ' + esc(T.of10) + '</p></div></div>';
     h += '<div class="rp-tbl-cols"><div class="rp-col rp-col-s"><p class="rp-col-h">' + esc(U.strongCol) + '</p>' + (strong.length ? '<ul>' + strong.map(row).join('') + '</ul>' : '<p class="rp-empty">' + esc(U.noneStrong) + '</p>') + '</div>';
     h += '<div class="rp-col rp-col-w"><p class="rp-col-h">' + esc(U.weakCol) + '</p>' + (weak.length ? '<ul>' + weak.map(row).join('') + '</ul>' : '<p class="rp-empty">' + esc(U.noneWeak) + '</p>') + '</div></div></div>';
@@ -200,7 +200,7 @@
     /* 4. offer */
     var finWeak = weak.some(function (i) { return areas[i].key === "finances"; });
     var fs2 = scores[areas.map(function (a) { return a.key; }).indexOf("finances")];
-    h += '<div class="rp-offer rp-rv"><div class="rp-offer-img"><div class="rp-stage"><a class="rp-book" href="' + T.offerHref + '" aria-label="' + esc(T.offerBtn) + '"><img id="rp-cover" src="img/cover-cherry.jpg" alt=""></a></div><div class="rp-sw" role="radiogroup"><button type="button" class="on" role="radio" aria-checked="true" data-i="0" title="' + esc(U.colors[0]) + '" style="--a:#890149;--b:#F3F3E7"></button><button type="button" role="radio" aria-checked="false" data-i="1" title="' + esc(U.colors[1]) + '" style="--a:#690627;--b:#BDD999"></button><button type="button" role="radio" aria-checked="false" data-i="2" title="' + esc(U.colors[2]) + '" style="--a:#111;--b:#fff"></button></div></div><div class="rp-offer-t">';
+    h += '<div class="rp-offer rp-rv"><div class="rp-offer-img"><div class="rp-stage"><a class="rp-book" href="' + T.offerHref + '" aria-label="' + esc(T.offerBtn) + '"><img id="rp-cover" src="img/cover-cherry.jpg" alt=""></a></div><div class="rp-sw" role="radiogroup"><button type="button" class="on" role="radio" aria-checked="true" data-i="0" title="' + esc(U.colors[0]) + '" style="--a:#7A1F0E;--b:#F3F3E7"></button><button type="button" role="radio" aria-checked="false" data-i="1" title="' + esc(U.colors[1]) + '" style="--a:#7A1F0E;--b:#BDD999"></button><button type="button" role="radio" aria-checked="false" data-i="2" title="' + esc(U.colors[2]) + '" style="--a:#111;--b:#fff"></button></div></div><div class="rp-offer-t">';
     h += '<p class="rp-k">' + esc(U.offK) + '</p><h3>' + em(U.offT) + '</h3><p class="rp-offer-p">' + esc(U.offP) + '</p>';
     h += (finWeak ? '<p class="rp-offer-p rp-offer-fin">' + esc(U.offFinWeak(fs2)) + '</p>' : '') + '<p class="rp-offer-av">' + esc(U.offAvail) + '</p>';
     h += '<ul>' + T.offerList.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
@@ -235,7 +235,7 @@
   var partyDone = false;
   function confetti(x, y) {
     if (still) return;
-    var cols = ["#FF5A4E", "#FF9418", "#F2BE1A", "#7DCB34", "#1FC9BC", "#2B7FF2", "#7A47CF", "#A65CEB", "#FF4F9E"];
+    var cols = ["#FF5A4E", "#FF9418", "#F2BE1A", "#7DCB34", "#1FC9BC", "#2B7FF2", "#7A47CF", "#A65CEB", "#B93117"];
     var cv = document.createElement("canvas"); cv.className = "rp-confetti"; document.body.appendChild(cv);
     var W = cv.width = innerWidth, H = cv.height = innerHeight, ctx = cv.getContext("2d"), P = [];
     for (var i = 0; i < 130; i++) { var ang = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 9; P.push({x: x, y: y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 6, s: 5 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[i % cols.length], sq: Math.random() < .6}); }
@@ -299,7 +299,7 @@
     clone.removeAttribute("class"); clone.setAttribute("xmlns", "http://www.w3.org/2000/svg"); clone.setAttribute("width", "620"); clone.setAttribute("height", "620");
     clone.querySelectorAll(".wq-band").forEach(function (b) { b.style.opacity = 1; });
     var img = new Image();
-    img.onload = function () { var c = document.createElement("canvas"); c.width = 1240; c.height = 1240; var ctx = c.getContext("2d"); ctx.fillStyle = "#FFF6F9"; ctx.fillRect(0, 0, 1240, 1240); ctx.drawImage(img, 0, 0, 1240, 1240); cb(c.toDataURL("image/jpeg", 0.88)); };
+    img.onload = function () { var c = document.createElement("canvas"); c.width = 1240; c.height = 1240; var ctx = c.getContext("2d"); ctx.fillStyle = "#FAF8F4"; ctx.fillRect(0, 0, 1240, 1240); ctx.drawImage(img, 0, 0, 1240, 1240); cb(c.toDataURL("image/jpeg", 0.88)); };
     img.onerror = function () { cb(null); };
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(clone));
   }
